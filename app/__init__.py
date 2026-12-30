@@ -1,0 +1,1 @@
+"""AutoMind AI application package."""
