@@ -11,7 +11,6 @@ import {
   LogOut,
   MessageSquareMore,
   Plus,
-  Settings,
   Sparkles,
   Trash2,
 } from "lucide-react";
@@ -27,7 +26,7 @@ import type {
   Vehicle,
 } from "./types";
 
-type NavSection = "chat" | "vehicles" | "manuals" | "history" | "settings";
+type NavSection = "chat" | "vehicles" | "manuals" | "history";
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -387,19 +386,6 @@ export default function App() {
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={() => setSection("settings")}
-              className={`flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm transition ${
-                section === "settings"
-                  ? "bg-white/15 font-medium text-white"
-                  : "text-slate-200/80 hover:bg-white/10 hover:text-white"
-              }`}
-            >
-              <Settings className="h-4 w-4" />
-              <span>Preferences</span>
-            </button>
-
             {/* Quick drawer preview for manuals / history */}
             {section === "manuals" && (
               <div className="mt-3 space-y-2 border-t border-white/10 pt-3">
@@ -498,25 +484,6 @@ export default function App() {
               </div>
             )}
 
-            {section === "settings" && (
-              <div className="mt-3 space-y-2 border-t border-white/10 px-2 pt-3 text-[11px] text-slate-300/85">
-                <p>
-                  <span className="text-slate-400">User:</span>{" "}
-                  {user.full_name || user.email}
-                </p>
-                <p>
-                  <span className="text-slate-400">Vector DB:</span> PostgreSQL 18
-                  + pgvector
-                </p>
-                <p className="text-slate-400">
-                  Tip: Drop any looping video at{" "}
-                  <code className="rounded bg-white/10 px-1 text-cyan-200">
-                    frontend/public/bg-video.mp4
-                  </code>{" "}
-                  to replace the live sky wallpaper.
-                </p>
-              </div>
-            )}
           </nav>
 
           {/* Log Out pinned bottom */}

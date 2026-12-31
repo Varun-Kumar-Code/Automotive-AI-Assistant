@@ -33,7 +33,7 @@ export function LiveBackground() {
       )}
 
       {/* Subtle tint for high contrast under the frosted glass shell */}
-      <div className="absolute inset-0 bg-[#0b1736]/35" />
+      <div className="absolute inset-0 bg-[#0b1736]/20" />
     </div>
   );
 }
